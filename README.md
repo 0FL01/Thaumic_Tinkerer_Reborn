@@ -1,5 +1,7 @@
 # 神秘工匠:重生 / Thaumic Tinkerer Reborn
 
+![Forge](https://img.shields.io/badge/Forge-1.12.2--14.23.5.2860-blue) ![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%203.0-green) ![MC](https://img.shields.io/badge/Minecraft-1.12.2-red)
+
 ---
 
 ## 项目介绍 / Introduction
