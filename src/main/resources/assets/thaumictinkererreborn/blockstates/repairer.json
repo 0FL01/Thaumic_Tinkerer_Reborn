@@ -1,0 +1,23 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "thaumictinkererreborn:repairer",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "thaumictinkererreborn:repairer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "thaumictinkererreborn:repairer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "thaumictinkererreborn:repairer",
+      "y": 270
+    },
+    "inventory": {
+      "model": "thaumictinkererreborn:repairer"
+    }
+  }
+}

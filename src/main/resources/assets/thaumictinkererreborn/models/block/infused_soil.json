@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "bottom": "minecraft:blocks/dirt",
+    "top": "thaumictinkererreborn:blocks/infused_soil_top",
+    "side": "thaumictinkererreborn:blocks/infused_soil"
+  }
+}

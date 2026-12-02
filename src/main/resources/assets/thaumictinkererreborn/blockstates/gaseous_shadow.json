@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "level=0": {
+      "model": "thaumictinkererreborn:gaseous_shadow"
+    },
+    "level=1": {
+      "model": "thaumictinkererreborn:gaseous_shadow"
+    },
+    "level=2": {
+      "model": "thaumictinkererreborn:gaseous_shadow"
+    },
+    "level=3": {
+      "model": "thaumictinkererreborn:gaseous_shadow"
+    },
+    "level=4": {
+      "model": "thaumictinkererreborn:gaseous_shadow"
+    },
+    "inventory": {
+      "model": "thaumictinkererreborn:gaseous_shadow"
+    }
+  }
+}

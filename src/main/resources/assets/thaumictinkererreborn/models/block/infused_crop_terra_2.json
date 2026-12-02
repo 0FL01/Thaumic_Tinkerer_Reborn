@@ -1,0 +1,6 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "thaumictinkererreborn:blocks/infused_crop_terra_2"
+  }
+}

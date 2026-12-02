@@ -1,0 +1,23 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "thaumictinkererreborn:mobilizer",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "thaumictinkererreborn:mobilizer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "thaumictinkererreborn:mobilizer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "thaumictinkererreborn:mobilizer",
+      "y": 270
+    },
+    "inventory": {
+      "model": "thaumictinkererreborn:mobilizer"
+    }
+  }
+}

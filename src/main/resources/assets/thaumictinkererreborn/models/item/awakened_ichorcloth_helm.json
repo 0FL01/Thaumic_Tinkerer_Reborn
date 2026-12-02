@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "thaumictinkererreborn:items/awakened_ichorcloth_helm"
+  }
+}

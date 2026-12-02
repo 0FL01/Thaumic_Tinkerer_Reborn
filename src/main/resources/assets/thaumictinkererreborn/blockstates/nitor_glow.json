@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "normal": {
+      "model": "thaumictinkererreborn:nitor_glow"
+    },
+    "inventory": {
+      "model": "thaumictinkererreborn:nitor_glow"
+    }
+  }
+}

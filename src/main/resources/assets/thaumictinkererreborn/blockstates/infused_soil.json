@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "normal": {
+      "model": "thaumictinkererreborn:infused_soil"
+    },
+    "inventory": {
+      "model": "thaumictinkererreborn:infused_soil"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "level=0": {
+      "model": "thaumictinkererreborn:nitor_gas"
+    },
+    "level=1": {
+      "model": "thaumictinkererreborn:nitor_gas"
+    },
+    "level=2": {
+      "model": "thaumictinkererreborn:nitor_gas"
+    },
+    "level=3": {
+      "model": "thaumictinkererreborn:nitor_gas"
+    },
+    "level=4": {
+      "model": "thaumictinkererreborn:nitor_gas"
+    },
+    "inventory": {
+      "model": "thaumictinkererreborn:nitor_gas"
+    }
+  }
+}

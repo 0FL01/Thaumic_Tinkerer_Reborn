@@ -1,0 +1,6 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "thaumictinkererreborn:blocks/fire_aqua_layer_1"
+  }
+}

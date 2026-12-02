@@ -1,0 +1,23 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "thaumictinkererreborn:warp_gate",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "thaumictinkererreborn:warp_gate",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "thaumictinkererreborn:warp_gate",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "thaumictinkererreborn:warp_gate",
+      "y": 270
+    },
+    "inventory": {
+      "model": "thaumictinkererreborn:warp_gate"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+Thaumic Tinkerer Reborn — licence and attribution
+=================================================
+
+This mod is a derivative work. It is distributed under the same licence as the
+original Thaumic Tinkerer:
+
+    Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported
+    (CC BY-NC-SA 3.0)
+    https://creativecommons.org/licenses/by-nc-sa/3.0/
+
+Attribution
+-----------
+
+Thaumic Tinkerer
+    Original mod (c) Vazkii and the Thaumic Tinkerer contributors.
+    Source: https://github.com/Thaumic-Tinkerer/ThaumicTinkerer (branch 1.7.10)
+    Licence: CC BY-NC-SA 3.0
+
+Thaumcraft 4
+    (c) Azanor. Thaumcraft and its assets are not covered by the licence above;
+    they remain the property of their author. This mod requires Thaumcraft 4 as
+    a dependency and does not redistribute it.
+
+Thaumcraft 4 FOREVA (1.12.2 port of the Thaumcraft 4 API)
+    Used as a compile-time and runtime dependency only.
+
+Baubles
+    (c) Azanor. Compile-time stub only; not redistributed.
+
+Changes from the original
+-------------------------
+
+Per the ShareAlike and "indicate changes" terms of CC BY-NC-SA 3.0, the
+following changes were made to the original work:
+
+  * Ported from Minecraft 1.7.10 / Thaumcraft 4 to Minecraft 1.12.2 against the
+    Thaumcraft 4 FOREVA API.
+  * Forge 1.12.2 registry system, blockstate/model JSON pipeline, and
+    IChunkGenerator based dimension instead of the 1.7.10 equivalents.
+  * Enchantments re-implemented against the 1.12.2 enchantment API; the
+    auto-smelt enchantment now smelts drops through FurnaceRecipes.
+  * Third-party integration glue (Applied Energistics 2, IndustrialCraft 2,
+    ComputerCraft, OpenComputers, BuildCraft, CoFH, Battlegear, EnderStorage)
+    was dropped; only Thaumcraft 4 and Baubles are supported.
+  * Reflection-driven registration replaced with explicit Forge registry
+    events.
+  * Content that depends on removed 1.7.10 features was simplified; see the
+    per-class comments.
+
+Non-commercial
+--------------
+
+This mod, like the original, may not be sold. Do not include it in paid
+modpacks or behind a paywall.
+
+No endorsement
+--------------
+
+The original authors have not endorsed this port.

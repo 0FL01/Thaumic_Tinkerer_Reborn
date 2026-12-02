@@ -1,0 +1,23 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "thaumictinkererreborn:funnel",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "thaumictinkererreborn:funnel",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "thaumictinkererreborn:funnel",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "thaumictinkererreborn:funnel",
+      "y": 270
+    },
+    "inventory": {
+      "model": "thaumictinkererreborn:funnel"
+    }
+  }
+}

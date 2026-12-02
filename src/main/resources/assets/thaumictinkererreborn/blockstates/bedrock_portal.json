@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "normal": {
+      "model": "thaumictinkererreborn:bedrock_portal"
+    },
+    "inventory": {
+      "model": "thaumictinkererreborn:bedrock_portal"
+    }
+  }
+}

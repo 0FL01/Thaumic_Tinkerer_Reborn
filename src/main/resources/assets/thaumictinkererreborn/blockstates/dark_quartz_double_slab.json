@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=bottom,variant=default": {
+      "model": "thaumictinkererreborn:dark_quartz_double_slab"
+    },
+    "half=top,variant=default": {
+      "model": "thaumictinkererreborn:dark_quartz_double_slab"
+    }
+  }
+}

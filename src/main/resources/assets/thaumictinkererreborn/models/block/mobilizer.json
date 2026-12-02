@@ -1,0 +1,8 @@
+{
+  "parent": "block/orientable",
+  "textures": {
+    "front": "thaumictinkererreborn:blocks/mobilizer",
+    "side": "thaumictinkererreborn:blocks/mobilizer",
+    "top": "thaumictinkererreborn:blocks/mobilizer"
+  }
+}

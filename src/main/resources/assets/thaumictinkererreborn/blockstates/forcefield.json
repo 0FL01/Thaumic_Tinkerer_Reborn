@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "thaumictinkererreborn:forcefield"
+    },
+    "facing=east": {
+      "model": "thaumictinkererreborn:forcefield"
+    },
+    "facing=south": {
+      "model": "thaumictinkererreborn:forcefield"
+    },
+    "facing=west": {
+      "model": "thaumictinkererreborn:forcefield"
+    },
+    "inventory": {
+      "model": "thaumictinkererreborn:forcefield"
+    }
+  }
+}

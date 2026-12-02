@@ -1,0 +1,68 @@
+// Thaumic Tinkerer: TC4 Reborn — Minecraft 1.12.2 + Thaumcraft 4 (FOREVA)
+// Toolchain: JDK 8 + Gradle 4.10.3 + ForgeGradle 3.0.197 (local cache).
+
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net/' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'net.minecraftforge.gradle:ForgeGradle:3.0.197'
+    }
+}
+
+apply plugin: 'net.minecraftforge.gradle'
+
+version = mod_version
+group = mod_group
+archivesBaseName = mod_name
+
+sourceCompatibility = targetCompatibility = '1.8'
+compileJava {
+    sourceCompatibility = targetCompatibility = '1.8'
+    options.encoding = 'UTF-8'
+}
+
+minecraft {
+    mappings channel: 'stable', version: '39-1.12'
+}
+
+repositories {
+    maven { url = 'https://maven.minecraftforge.net/' }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2860'
+
+    // FOREVA Thaumcraft 4 port for 1.12.2. fg.deobf remaps SRG -> MCP stable_39.
+    implementation fg.deobf(files('libs/Thaumcraft-1.0.0-universal.jar'))
+
+    // Compile-time only baubles API stub; runtime jar must be in mods/.
+    compileOnly files('libs/baubles-stub.jar')
+
+    // Mixin API for the WalkNodeProcessor pathfinding guard. MixinBooter ships
+    // the same Mixin version at runtime; annotations compile against this jar.
+    compileOnly files('libs/mixinbooter-12.5.jar')
+}
+
+// MixinBooter discovers configs through the jar manifest attribute.
+jar {
+    manifest {
+        attributes([
+                'MixinConfigs': 'thaumictinkererreborn.mixins.json'
+        ])
+    }
+}
+
+processResources {
+    inputs.property "version", project.version
+
+    from(sourceSets.main.resources.srcDirs) {
+        include 'mcmod.info'
+        expand 'version': project.version, 'mcversion': '1.12.2'
+    }
+
+    from(sourceSets.main.resources.srcDirs) {
+        exclude 'mcmod.info'
+    }
+}

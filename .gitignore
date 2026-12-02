@@ -1,0 +1,23 @@
+# 构建产物
+build/
+.gradle/
+out/
+
+# 本地依赖 jar（第三方模组，不入库）
+libs/
+
+# 日志
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+bin/
+
+# 系统文件
+Thumbs.db
+.DS_Store

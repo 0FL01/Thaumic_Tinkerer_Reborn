@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "normal": {
+      "model": "thaumictinkererreborn:guard"
+    },
+    "inventory": {
+      "model": "thaumictinkererreborn:guard"
+    }
+  }
+}

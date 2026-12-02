@@ -1,0 +1,23 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "thaumictinkererreborn:magnet/magnet_base",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "thaumictinkererreborn:magnet/magnet_base",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "thaumictinkererreborn:magnet/magnet_base",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "thaumictinkererreborn:magnet/magnet_base",
+      "y": 270
+    },
+    "inventory": {
+      "model": "thaumictinkererreborn:magnet/magnet_base"
+    }
+  }
+}

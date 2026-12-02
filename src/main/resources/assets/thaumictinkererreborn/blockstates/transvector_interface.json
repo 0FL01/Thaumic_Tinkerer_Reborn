@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "normal": {
+      "model": "thaumictinkererreborn:transvector_interface"
+    },
+    "inventory": {
+      "model": "thaumictinkererreborn:transvector_interface"
+    }
+  }
+}

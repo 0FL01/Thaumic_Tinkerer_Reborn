@@ -1,0 +1,16 @@
+[
+  {
+    "modid": "thaumictinkererreborn",
+    "name": "Thaumic Tinkerer Reborn",
+    "description": "Thaumic Tinkerer ported to Thaumcraft 4 on Minecraft 1.12.2. Dark quartz, transvector blocks, ichorium gear, wand foci, elemental fire, elemental imbuements, fourteen enchantments and the Bedrock dimension.",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "url": "https://github.com/Thaumic-Tinkerer/ThaumicTinkerer",
+    "updateUrl": "",
+    "authorList": ["Vazkii", "Thaumic Tinkerer contributors", "Thaumic Tinkerer Reborn port"],
+    "credits": "Original mod (c) Vazkii, licensed CC BY-NC-SA 3.0; this port keeps that licence. Thaumcraft 4 (c) Azanor.",
+    "logoFile": "",
+    "screenshots": [],
+    "dependencies": ["thaumcraft", "baubles"]
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "normal": {
+      "model": "thaumictinkererreborn:dark_quartz_pillar"
+    },
+    "inventory": {
+      "model": "thaumictinkererreborn:dark_quartz_pillar"
+    }
+  }
+}

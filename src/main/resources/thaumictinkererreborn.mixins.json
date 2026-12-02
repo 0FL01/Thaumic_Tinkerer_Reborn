@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "package": "com.reborn.thaumictinkerer.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "minVersion": "0.8",
+  "mixins": [
+    "MixinPathNavigate",
+    "MixinPacketFocusChange",
+    "MixinWalkNodeProcessor"
+  ],
+  "client": [
+    "MixinGuiContainerCreative",
+    "MixinKeyHandler"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

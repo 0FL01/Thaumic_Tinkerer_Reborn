@@ -1,0 +1,23 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "thaumictinkererreborn:spawner",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "thaumictinkererreborn:spawner",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "thaumictinkererreborn:spawner",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "thaumictinkererreborn:spawner",
+      "y": 270
+    },
+    "inventory": {
+      "model": "thaumictinkererreborn:spawner"
+    }
+  }
+}

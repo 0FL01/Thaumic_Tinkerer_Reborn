@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "normal": {
+      "model": "thaumictinkererreborn:fire_terra"
+    },
+    "inventory": {
+      "model": "thaumictinkererreborn:fire_terra"
+    }
+  }
+}

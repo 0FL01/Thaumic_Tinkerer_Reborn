@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "thaumictinkererreborn:blocks/dark_quartz_block",
+    "top": "thaumictinkererreborn:blocks/dark_quartz_block_top",
+    "side": "thaumictinkererreborn:blocks/dark_quartz_block"
+  }
+}
