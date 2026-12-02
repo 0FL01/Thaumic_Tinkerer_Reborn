@@ -107,6 +107,14 @@ ITEM_TEX = {
     'focus_recall': 'focusRecall',
 }
 
+# Items drawn as true held tools (diamond-sword style transforms, proper
+# first/third-person display from the vanilla handheld parent) instead of
+# flat generated sprites.
+HANDHELD = {
+    'blood_sword',
+    'ichor_sword', 'ichor_pick', 'ichor_axe', 'ichor_shovel',
+}
+
 # Awakened tools switch their icon with the mode they are set to: only the gem
 # colour changes, exactly like the original mod's "Gem0/1/2" textures.
 MODE_TOOLS = {
@@ -144,7 +152,7 @@ def gen_items():
         else:
             solid_png(os.path.join(items_dir, name + '.png'), (160, 160, 170, 255))
         write_json(os.path.join(models_dir, model_name + '.json'), {
-            'parent': 'item/generated',
+            'parent': 'minecraft:item/handheld' if name in HANDHELD else 'item/generated',
             'textures': {'layer0': MODID + ':items/' + model_name},
         })
 
@@ -171,7 +179,7 @@ def gen_items():
             if not copy(os.path.join(ITEMS_SRC, tex + '.png'), target):
                 solid_png(target, (160, 160, 170, 255))
             write_json(os.path.join(models_dir, name + '_' + str(mode) + '.json'), {
-                'parent': 'item/generated',
+                'parent': 'minecraft:item/handheld',
                 'textures': {'layer0': MODID + ':items/' + name + '_' + str(mode)},
             })
 

@@ -1,5 +1,5 @@
 {
-  "parent": "item/generated",
+  "parent": "minecraft:item/handheld",
   "textures": {
     "layer0": "thaumictinkererreborn:items/awakened_ichor_axe_1"
   }
