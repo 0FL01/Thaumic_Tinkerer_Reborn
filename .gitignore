@@ -11,8 +11,9 @@ out/
 
 # third-party compile-time dependency jars (shipped with the repo;
 # at runtime use the real FOREVA / Baubles / MixinBooter mods)
+# FOREVA (Thaumcraft-1.0.0-universal.jar) is NOT redistributed —
+# obtain it yourself and place it into libs/ (see README)
 libs/*
-!libs/Thaumcraft-1.0.0-universal.jar
 !libs/baubles-stub.jar
 !libs/mixinbooter-12.5.jar
 
