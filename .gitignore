@@ -1,23 +1,30 @@
-# 构建产物
-build/
+# build outputs
+build/*
+!build/libs/
+build/libs/*
+!build/libs/ThaumicTinkererReborn-1.0.0.jar
 .gradle/
 out/
 
-# 本地依赖 jar（第三方模组，不入库）
-libs/
-
-# 日志
+# local logs
 *.log
 
-# IDE
+# third-party compile-time dependency jars (shipped with the repo;
+# at runtime use the real FOREVA / Baubles / MixinBooter mods)
+libs/*
+!libs/Thaumcraft-1.0.0-universal.jar
+!libs/baubles-stub.jar
+!libs/mixinbooter-12.5.jar
+
+# IDE files
 .idea/
 *.iml
 .vscode/
-.settings/
 .classpath
 .project
+.settings/
 bin/
 
-# 系统文件
+# system files
 Thumbs.db
 .DS_Store
