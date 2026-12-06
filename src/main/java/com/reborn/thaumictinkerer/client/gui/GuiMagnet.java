@@ -7,7 +7,6 @@ import com.reborn.thaumictinkerer.network.MessageMagnetConfig;
 import com.reborn.thaumictinkerer.network.ModNetwork;
 import com.reborn.thaumictinkerer.tiles.TileDevice;
 import net.minecraft.client.gui.GuiButton;
-import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.math.AxisAlignedBB;
@@ -21,9 +20,13 @@ import net.minecraftforge.fml.relauncher.SideOnly;
  * switch — when off, nine soul mould slots take over and every mould's NBT
  * acts as a white/blacklist entry. Both share the range steppers, the suction
  * stepper, the show/hide-range film toggle and the run toggle.
+ *
+ * <p>246x248 is taller than a standard container, so it extends
+ * {@link GuiFittedContainer} and shrinks to fit short windows instead of being
+ * centred off the top of the screen.
  */
 @SideOnly(Side.CLIENT)
-public class GuiMagnet extends GuiContainer {
+public class GuiMagnet extends GuiFittedContainer {
 
     /* vanilla palette, same as the osmotic enchanter screen */
     private static final int PANEL = 0xFFC6C6C6;
@@ -214,11 +217,14 @@ public class GuiMagnet extends GuiContainer {
 
     @Override
     public void drawScreen(int mouseX, int mouseY, float partialTicks) {
+        // Refresh the captions first, then let the fitted base class do the
+        // single (possibly downscaled) draw pass.
+        updateCaptions();
         super.drawScreen(mouseX, mouseY, partialTicks);
-        // Forge 1.12.2 GuiContainer.drawScreen never renders slot tooltips on
-        // its own (each concrete GUI calls renderHoveredToolTip itself).
-        renderHoveredToolTip(mouseX, mouseY);
-        // keep dynamic captions fresh
+    }
+
+    /** Keeps the dynamic button labels in sync with the local edit state. */
+    private void updateCaptions() {
         for (GuiButton button : buttonList) {
             if (button.id == BTN_BLACKLIST) {
                 button.displayString = modeLabel();
@@ -233,7 +239,6 @@ public class GuiMagnet extends GuiContainer {
                         ? "ttmisc.magnet.attract" : "ttmisc.magnet.repel");
             }
         }
-        super.drawScreen(mouseX, mouseY, partialTicks);
     }
 
     @Override

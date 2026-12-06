@@ -1,7 +1,6 @@
 package com.reborn.thaumictinkerer.client.gui;
 
 import com.reborn.thaumictinkerer.container.ContainerIchorPouch;
-import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.EnumHand;
 import net.minecraft.util.ResourceLocation;
@@ -12,9 +11,14 @@ import net.minecraftforge.fml.relauncher.SideOnly;
  * Ichor Pouch (无底袋), following the original's look: the 256x256 pouch sheet
  * with the 13x9 grid and the player inventory drawn on it. Hovered stacks get
  * the standard container tooltip (name, lore, enchantments) automatically.
+ *
+ * <p>The sheet is taller than a standard 176x166 container, so it extends
+ * {@link GuiFittedContainer}: on windows shorter than 256 the screen is shrunk
+ * to fit instead of being centred into negative coordinates (which used to
+ * push the top slots off-screen).
  */
 @SideOnly(Side.CLIENT)
-public class GuiIchorPouch extends GuiContainer {
+public class GuiIchorPouch extends GuiFittedContainer {
 
     private static final ResourceLocation GUI =
             new ResourceLocation("thaumictinkererreborn", "textures/gui/ichorPouch.png");
@@ -36,18 +40,12 @@ public class GuiIchorPouch extends GuiContainer {
     }
 
     @Override
-    public void drawScreen(int mouseX, int mouseY, float partialTicks) {
-        super.drawScreen(mouseX, mouseY, partialTicks);
-        // Forge 1.12.2 GuiContainer.drawScreen never renders slot tooltips on
-        // its own (each concrete GUI calls renderHoveredToolTip itself).
-        renderHoveredToolTip(mouseX, mouseY);
-    }
-
-    @Override
     public void initGui() {
         super.initGui();
-        this.guiLeft = (this.width - this.xSize) / 2;
-        this.guiTop = (this.height - this.ySize) / 2;
+        // Belt and braces: even if the fit scale bottoms out, never hand a
+        // negative origin to the slot maths (it would clip the top row).
+        this.guiLeft = Math.max(0, (this.width - this.xSize) / 2);
+        this.guiTop = Math.max(0, (this.height - this.ySize) / 2);
     }
 
     @Override
