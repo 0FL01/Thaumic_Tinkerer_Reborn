@@ -155,6 +155,26 @@ public final class ModResearch {
                 new AspectList().add(Aspect.TOOL, 2).add(Aspect.METAL, 1).add(Aspect.MAGIC, 1),
                 "ICHORIUM", textPage("ICHOR_CAP"), arcane("ICHOR_CAP"));
 
+        // 灵宝工具：原作把四件工具放在同一页研究上（ICHOR_TOOLS），配方本身
+        // 也以它为解锁键。缺了这页，四件工具的奥术合成永远不会出现。
+        child("ICHOR_TOOLS", 3, 5, 5, new ItemStack(ModItems.ichorPick),
+                new AspectList().add(Aspect.TOOL, 2).add(Aspect.WEAPON, 1)
+                        .add(Aspect.METAL, 1).add(Aspect.CRAFT, 1),
+                "ICHORIUM", textPage("ICHOR_TOOLS"),
+                arcane("IchorPick"), arcane("IchorShovel"),
+                arcane("IchorAxe"), arcane("IchorSword"));
+
+        // Kami tier: the recipes below all declare "KAMI" as their unlock key, so
+        // that entry has to exist or nothing of this tier can ever be crafted.
+        child("KAMI", 4, 4, 5, new ItemStack(ModItems.awakenedSword),
+                new AspectList().add(Aspect.TOOL, 2).add(Aspect.MAGIC, 2)
+                        .add(Aspect.CRAFT, 1).add(Aspect.ENERGY, 1),
+                "ICHORIUM", textPage("KAMI"),
+                infusion("AwakenedIchorSword"), infusion("AwakenedIchorPick"),
+                infusion("AwakenedIchorAxe"), infusion("AwakenedIchorShovel"),
+                infusion("FocusRecall"), infusion("FocusShadowbeam"),
+                infusion("Mobilizer"), infusion("BloodSword"), infusion("IchorPouch"));
+
         child("ICHORCLOTH_ROD", 2, 4, 3, ItemResource.stack(ItemResource.ICHORCLOTH_ROD, 1),
                 new AspectList().add(Aspect.TOOL, 2).add(Aspect.CLOTH, 1).add(Aspect.MAGIC, 1),
                 "ICHOR_CLOTH", textPage("ICHORCLOTH_ROD"), infusion("ICHORCLOTH_ROD"));

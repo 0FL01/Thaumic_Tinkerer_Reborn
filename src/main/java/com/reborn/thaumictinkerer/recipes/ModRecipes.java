@@ -397,45 +397,48 @@ public final class ModRecipes {
     }
 
     private static void gear() {
-        // 灵宝工具：原作为奥术合成（单要素 x75），灵宝/灵布银树杖柄搭建。
-        arcaneItem("IchorSword", new ItemStack(ModItems.ichorSword),
+        // 灵宝工具：原作为奥术合成（单要素 x75），灵宝 + 银树杖柄搭建。
+        // 研究键必须是 ICHOR_TOOLS —— 原版四件工具共用这一页，写成品名会
+        // 指向不存在的研究，配方永远解不了锁（书里没有页，工作台也做不出）。
+        arcaneItem("IchorSword", "ICHOR_TOOLS", new ItemStack(ModItems.ichorSword),
                 new AspectList().add(Aspect.AIR, 75),
                 " I ", " I ", " R ",
                 'I', ItemResource.stack(ItemResource.ICHORIUM, 1),
                 'R', new ItemStack(ConfigItems.itemWandRod, 1, 2));
-        arcaneItem("IchorPick", new ItemStack(ModItems.ichorPick),
+        arcaneItem("IchorPick", "ICHOR_TOOLS", new ItemStack(ModItems.ichorPick),
                 new AspectList().add(Aspect.FIRE, 75),
                 "III", " R ", " R ",
                 'I', ItemResource.stack(ItemResource.ICHORIUM, 1),
                 'R', new ItemStack(ConfigItems.itemWandRod, 1, 2));
-        arcaneItem("IchorAxe", new ItemStack(ModItems.ichorAxe),
+        arcaneItem("IchorAxe", "ICHOR_TOOLS", new ItemStack(ModItems.ichorAxe),
                 new AspectList().add(Aspect.WATER, 75),
                 "II ", "IR ", " R ",
                 'I', ItemResource.stack(ItemResource.ICHORIUM, 1),
                 'R', new ItemStack(ConfigItems.itemWandRod, 1, 2));
-        arcaneItem("IchorShovel", new ItemStack(ModItems.ichorShovel),
+        arcaneItem("IchorShovel", "ICHOR_TOOLS", new ItemStack(ModItems.ichorShovel),
                 new AspectList().add(Aspect.EARTH, 75),
                 " I ", " R ", " R ",
                 'I', ItemResource.stack(ItemResource.ICHORIUM, 1),
                 'R', new ItemStack(ConfigItems.itemWandRod, 1, 2));
 
         // Ichorcloth armour: the original three-cloth arcane recipes, one 75 vis
-        // primal per piece. (The old port used diamond-armour infusion; wrong.)
-        arcaneItem("IchorclothHelm", new ItemStack(ModItems.ichorHelm),
+        // primal per piece. The research key is ICHORCLOTH_ARMOR, the page the
+        // four recipes live on (the original also uses it for all four).
+        arcaneItem("IchorclothHelm", "ICHORCLOTH_ARMOR", new ItemStack(ModItems.ichorHelm),
                 new AspectList().add(Aspect.WATER, 75), "CCC", "C C",
                 'C', ItemResource.stack(ItemResource.ICHOR_CLOTH, 1));
-        arcaneItem("IchorclothChest", new ItemStack(ModItems.ichorChest),
+        arcaneItem("IchorclothChest", "ICHORCLOTH_ARMOR", new ItemStack(ModItems.ichorChest),
                 new AspectList().add(Aspect.AIR, 75), "C C", "CCC", "CCC",
                 'C', ItemResource.stack(ItemResource.ICHOR_CLOTH, 1));
-        arcaneItem("IchorclothLegs", new ItemStack(ModItems.ichorLegs),
+        arcaneItem("IchorclothLegs", "ICHORCLOTH_ARMOR", new ItemStack(ModItems.ichorLegs),
                 new AspectList().add(Aspect.FIRE, 75), "CCC", "C C", "C C",
                 'C', ItemResource.stack(ItemResource.ICHOR_CLOTH, 1));
-        arcaneItem("IchorclothBoots", new ItemStack(ModItems.ichorBoots),
+        arcaneItem("IchorclothBoots", "ICHORCLOTH_ARMOR", new ItemStack(ModItems.ichorBoots),
                 new AspectList().add(Aspect.EARTH, 75), "C C", "C C",
                 'C', ItemResource.stack(ItemResource.ICHOR_CLOTH, 1));
 
         // Revealing helmet: goggles fused with a thaumium helmet.
-        arcaneItem("RevealingHelm", new ItemStack(ModItems.revealingHelm),
+        arcaneItem("RevealingHelm", "REVEALING_HELM", new ItemStack(ModItems.revealingHelm),
                 new AspectList().add(Aspect.EARTH, 5).add(Aspect.FIRE, 5)
                         .add(Aspect.WATER, 5).add(Aspect.AIR, 5)
                         .add(Aspect.ORDER, 5).add(Aspect.ENTROPY, 5),
@@ -615,7 +618,7 @@ public final class ModRecipes {
                         new ItemStack(ConfigItems.itemResource, 1, 7))));
 
         // 动画桌：原作奥术（气25 序15 火10），金锭x2 铁锭x3 傀儡核心 meta100。
-        arcane("AnimationTablet", ModBlocks.block(BlockDevice.Kind.ANIMATION_TABLET),
+        arcane("AnimationTablet", "ANIMATION_TABLET", ModBlocks.block(BlockDevice.Kind.ANIMATION_TABLET),
                 new AspectList().add(Aspect.AIR, 25).add(Aspect.ORDER, 15).add(Aspect.FIRE, 10),
                 "GIG", "ICI",
                 'G', Items.GOLD_INGOT, 'I', Items.IRON_INGOT,
@@ -637,7 +640,7 @@ public final class ModRecipes {
                         new ItemStack(ConfigItems.itemResource, 1, 2))));
 
         // 磁体：原作奥术（气20 序5 地15 熵5），铁锭x2 气碎片 地碎片x2 魔木原木x2 念力焦点。
-        arcane("Magnet", ModBlocks.block(BlockDevice.Kind.MAGNET),
+        arcane("Magnet", "MAGNET", ModBlocks.block(BlockDevice.Kind.MAGNET),
                 new AspectList().add(Aspect.AIR, 20).add(Aspect.ORDER, 5)
                         .add(Aspect.EARTH, 15).add(Aspect.ENTROPY, 5),
                 " I ", "SIs", "WFW",
@@ -647,7 +650,7 @@ public final class ModRecipes {
                 'F', new ItemStack(ModItems.focusTelekinesis));
 
         // 生物磁体：原作奥术（同磁体要素），金锭替代铁锭。
-        arcane("MobMagnet", ModBlocks.block(BlockDevice.Kind.MOB_MAGNET),
+        arcane("MobMagnet", "MOB_MAGNET", ModBlocks.block(BlockDevice.Kind.MOB_MAGNET),
                 new AspectList().add(Aspect.AIR, 20).add(Aspect.ORDER, 5)
                         .add(Aspect.EARTH, 15).add(Aspect.ENTROPY, 5),
                 " G ", "SGs", "WFW",
@@ -657,14 +660,14 @@ public final class ModRecipes {
                 'F', new ItemStack(ModItems.focusTelekinesis));
 
         // 要素漏斗：原作奥术（序1 熵1），石头x2 神秘锭x1。
-        arcane("Funnel", ModBlocks.block(BlockDevice.Kind.FUNNEL),
+        arcane("Funnel", "FUNNEL", ModBlocks.block(BlockDevice.Kind.FUNNEL),
                 new AspectList().add(Aspect.ORDER, 1).add(Aspect.ENTROPY, 1),
                 "STS",
                 'S', new ItemStack(net.minecraft.init.Blocks.STONE),
                 'T', new ItemStack(ConfigItems.itemResource, 1, 2));
 
         // 矢量转位仪：原作奥术（地5 熵5），镜面玻璃+位域界面+红石比较器。
-        arcane("Dislocator", ModBlocks.block(BlockDevice.Kind.DISLOCATOR),
+        arcane("Dislocator", "DISLOCATOR", ModBlocks.block(BlockDevice.Kind.DISLOCATOR),
                 new AspectList().add(Aspect.EARTH, 5).add(Aspect.ENTROPY, 5),
                 " M ", " I ", " C ",
                 'M', new ItemStack(ConfigItems.itemResource, 1, 10),
@@ -672,7 +675,7 @@ public final class ModRecipes {
                 'C', Items.REPEATER);
 
         // 灵魂召唤器（死灵祭坛）：原作召唤方块配方，奥术（序50 熵50），黑曜石砖x3 石头x3。
-        arcane("Spawner", ModBlocks.block(BlockDevice.Kind.SPAWNER),
+        arcane("Spawner", "SPAWNER", ModBlocks.block(BlockDevice.Kind.SPAWNER),
                 new AspectList().add(Aspect.ORDER, 50).add(Aspect.ENTROPY, 50),
                 "WWW", "SSS",
                 'W', new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 1),
@@ -692,7 +695,7 @@ public final class ModRecipes {
                         new ItemStack(Items.DIAMOND), new ItemStack(Items.FEATHER))));
 
         // 悬浮平台：原作奥术（气2 熵4），产出 x2：魔木木板x1 银木木板x2。
-        arcane("Platform", ModBlocks.block(BlockDevice.Kind.PLATFORM),
+        arcane("Platform", "KAMI", ModBlocks.block(BlockDevice.Kind.PLATFORM),
                 new AspectList().add(Aspect.AIR, 2).add(Aspect.ENTROPY, 4),
                 " S ", "G G",
                 'S', new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 7),
@@ -709,7 +712,7 @@ public final class ModRecipes {
                         new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 1))));
 
         // 悬浮平台中继：原作奥术（气20 序5 地15），魔木原木x4 气碎片x2 地碎片x2 铁锭x1 玻璃x2。
-        arcane("MobilizerRelay", ModBlocks.block(BlockDevice.Kind.MOBILIZER_RELAY),
+        arcane("MobilizerRelay", "KAMI", ModBlocks.block(BlockDevice.Kind.MOBILIZER_RELAY),
                 new AspectList().add(Aspect.AIR, 20).add(Aspect.ORDER, 5).add(Aspect.EARTH, 15),
                 "WFW", "SIs", "WFW",
                 'I', Items.IRON_INGOT,
@@ -720,18 +723,35 @@ public final class ModRecipes {
 
     private static void arcane(String key, net.minecraft.block.Block block, AspectList aspects,
                                Object... recipe) {
+        arcane(key, key, block, aspects, recipe);
+    }
+
+    /** Arcane block recipe whose research entry differs from its lookup key. */
+    private static void arcane(String key, String research, net.minecraft.block.Block block,
+                               AspectList aspects, Object... recipe) {
         if (block == null) {
             return;
         }
-        RECIPES.put(key, ThaumcraftApi.addArcaneCraftingRecipe(key, new ItemStack(block), aspects, recipe));
+        RECIPES.put(key, ThaumcraftApi.addArcaneCraftingRecipe(research, new ItemStack(block),
+                aspects, recipe));
     }
 
     private static void arcaneItem(String key, ItemStack result, AspectList aspects,
                                    Object... recipe) {
+        arcaneItem(key, key, result, aspects, recipe);
+    }
+
+    /**
+     * Arcane recipe whose research entry differs from the key used to look the
+     * recipe up for a research page (the original {@code ThaumicTinkererArcaneRecipe}
+     * takes both: a recipe name and the research that unlocks it).
+     */
+    private static void arcaneItem(String key, String research, ItemStack result,
+                                   AspectList aspects, Object... recipe) {
         if (result.isEmpty()) {
             return;
         }
-        RECIPES.put(key, ThaumcraftApi.addArcaneCraftingRecipe(key, result, aspects, recipe));
+        RECIPES.put(key, ThaumcraftApi.addArcaneCraftingRecipe(research, result, aspects, recipe));
     }
 
     // ------------------------------------------------------- potions and fire
