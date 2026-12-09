@@ -170,7 +170,7 @@ public final class ModRecipes {
 
         // 回响法杖焦点：原作注魔（不稳定度 10），仙域珍珠为基底，灵液x2+末影珍珠+钻石+魔镜+便携洞焦点。
         if (ModItems.focusRecall != null) {
-            RECIPES.put("FocusRecall", infusion("KAMI", ModItems.focusRecall, 10,
+            RECIPES.put("FocusRecall", infusion("FOCUS_RECALL", ModItems.focusRecall, 10,
                     new AspectList().add(Aspect.TRAVEL, 100).add(Aspect.ELDRITCH, 64)
                             .add(Aspect.MAGIC, 50),
                     new ItemStack(ModItems.skyPearl),
@@ -184,7 +184,7 @@ public final class ModRecipes {
 
         // 暗影射线焦点：原作注魔（不稳定度 12），闪电焦点为基底。
         if (ModItems.focusShadowbeam != null) {
-            RECIPES.put("FocusShadowbeam", infusion("KAMI", ModItems.focusShadowbeam, 12,
+            RECIPES.put("FocusShadowbeam", infusion("FOCUS_SHADOWBEAM", ModItems.focusShadowbeam, 12,
                     new AspectList().add(Aspect.DARKNESS, 65).add(Aspect.ELDRITCH, 32)
                             .add(Aspect.MAGIC, 50).add(Aspect.WEAPON, 32),
                     new ItemStack(ConfigItems.focusShock),
@@ -233,19 +233,18 @@ public final class ModRecipes {
     }
 
     /**
-     * Soul aspect grades: nine of a kind condense on a crafting table, and nine dense
-     * aspects infuse into the infused grade (which the Tablet of Necromancy keeps).
+     * Soul aspect grades. Both upgrades are infusion: nine plain aspects infuse
+     * into one dense aspect, nine dense aspects into one infused aspect. Neither
+     * grade has a crafting table recipe.
      */
     private static void souls() {
         // 魔导透镜扫描要素：原作为每个灵魂件注册"对应要素 x8"（ItemMobAspect
         // registerObjectTag）。普通件显式注册；凝缩/灌注件原作未注册，由 TC4
-        // 的配方推导自动继承（九合一 → x72）。
+        // 的配方推导自动继承。
         for (Aspect aspect : MobSoulTable.allAspects()) {
             ThaumcraftApi.registerComplexObjectTag(
                     ItemMobAspect.fromAspect(aspect, ItemMobAspect.NORMAL),
                     new AspectList().add(aspect, 8));
-            registerCondense(aspect, ItemMobAspect.NORMAL, ItemMobAspect.CONDENSED);
-            registerCondense(aspect, ItemMobAspect.CONDENSED, ItemMobAspect.INFUSED);
         }
 
         // 灵魂模具：原作坩埚配方（末影珍珠为基底，兽x4 识x8 感x8）。
@@ -258,43 +257,36 @@ public final class ModRecipes {
         }
 
         for (Aspect aspect : MobSoulTable.allAspects()) {
+            ItemStack[] plain = new ItemStack[8];
             ItemStack[] dense = new ItemStack[8];
-            for (int i = 0; i < dense.length; i++) {
+            for (int i = 0; i < plain.length; i++) {
+                plain[i] = ItemMobAspect.fromAspect(aspect, ItemMobAspect.NORMAL);
                 dense[i] = ItemMobAspect.fromAspect(aspect, ItemMobAspect.CONDENSED);
             }
-            // 原作注魔：要素为灵魂件自身对应要素 x10（非固定要素组）。
+            // 稠密灵魂要素：九个普通要素注魔合一（一个作基底，八个作材料）。
+            RECIPES.put("CondensedSoul_" + aspect.getTag(),
+                    infusion("SOUL_ASPECT",
+                            ItemMobAspect.fromAspect(aspect, ItemMobAspect.CONDENSED), 2,
+                            new AspectList().add(aspect, 10),
+                            ItemMobAspect.fromAspect(aspect, ItemMobAspect.NORMAL), plain));
+            // 注魔灵魂要素：九个稠密要素注魔合一，要素为灵魂件自身对应要素 x10。
             RECIPES.put("InfusedSoul_" + aspect.getTag(),
-                    infusion("SOUL_ASPECT", ItemMobAspect.fromAspect(aspect, ItemMobAspect.INFUSED), 4,
+                    infusion("SOUL_ASPECT",
+                            ItemMobAspect.fromAspect(aspect, ItemMobAspect.INFUSED), 4,
                             new AspectList().add(aspect, 10),
                             ItemMobAspect.fromAspect(aspect, ItemMobAspect.CONDENSED), dense));
         }
     }
 
-    /**
-     * Nine soul aspects of one kind and grade condense on the crafting table.
-     * A static shaped recipe with an NBT-aware ingredient: plain ingredients
-     * ignore NBT, which would mix every aspect together, and the shape makes
-     * the recipe visible in the recipe book.
-     */
-    private static void registerCondense(Aspect aspect, int from, int to) {
-        ItemStack sample = ItemMobAspect.fromAspect(aspect, from);
-        java.util.function.Predicate<ItemStack> matches = stack ->
-                !stack.isEmpty() && stack.getItem() == sample.getItem()
-                        && stack.getMetadata() == sample.getMetadata()
-                        && ItemStack.areItemStackTagsEqual(stack, sample);
-        net.minecraft.item.crafting.Ingredient ingredient =
-                new net.minecraft.item.crafting.Ingredient(sample) {
-                    @Override
-                    public boolean apply(net.minecraft.item.ItemStack stack) {
-                        return matches.test(stack);
-                    }
-                };
-        net.minecraft.util.NonNullList<net.minecraft.item.crafting.Ingredient> grid =
-                net.minecraft.util.NonNullList.withSize(9, ingredient);
-        net.minecraft.item.crafting.ShapedRecipes recipe = new net.minecraft.item.crafting.ShapedRecipes(
-                "ttreborn", 3, 3, grid, ItemMobAspect.fromAspect(aspect, to));
-        recipe.setRegistryName(loc("condense_" + from + "_" + aspect.getTag()));
-        net.minecraftforge.fml.common.registry.ForgeRegistries.RECIPES.register(recipe);
+    /** First registered soul-aspect recipe of a grade, for the research page. */
+    public static String soulRecipeKey(String prefix) {
+        for (Aspect aspect : MobSoulTable.allAspects()) {
+            String key = prefix + aspect.getTag();
+            if (RECIPES.containsKey(key)) {
+                return key;
+            }
+        }
+        return null;
     }
 
     /** One-off items whose original recipes were individual crucible/infusion entries. */
@@ -340,14 +332,14 @@ public final class ModRecipes {
         ItemStack cloth = ItemResource.stack(ItemResource.ICHOR_CLOTH, 1);
 
         // 灵液：注魔一次出 8 个。催化剂是下界之星，材料为钻石、
-        // 8 个末影碎片、末影之眼与 8 个下界碎片（原作配方，meta7=末影、meta6=下界）。
+        // 1 个末影碎片、末影之眼与 1 个下界碎片。
         RECIPES.put("Ichor", infusion("ICHOR", ItemResource.stack(ItemResource.ICHOR, 8), 7,
                 new AspectList().add(Aspect.MAN, 32).add(Aspect.LIGHT, 32).add(Aspect.SOUL, 64),
                 new ItemStack(Items.NETHER_STAR),
                 new ItemStack(Items.DIAMOND),
-                ItemResource.stack(ItemResource.ENDER_SHARD, 8),
+                ItemResource.stack(ItemResource.ENDER_SHARD, 1),
                 new ItemStack(Items.ENDER_EYE),
-                ItemResource.stack(ItemResource.NETHER_SHARD, 8)));
+                ItemResource.stack(ItemResource.NETHER_SHARD, 1)));
 
         // 灵布：奥术合成，一次 3 块：3 附魔布 + 3 灵液 + 3 钻石。
         arcaneItem("ICHOR_CLOTH", ItemResource.stack(ItemResource.ICHOR_CLOTH, 3),
@@ -640,7 +632,7 @@ public final class ModRecipes {
                         new ItemStack(ConfigItems.itemResource, 1, 2))));
 
         // 磁体：原作奥术（气20 序5 地15 熵5），铁锭x2 气碎片 地碎片x2 魔木原木x2 念力焦点。
-        arcane("Magnet", "MAGNET", ModBlocks.block(BlockDevice.Kind.MAGNET),
+        arcane("Magnet", "MAGNETS", ModBlocks.block(BlockDevice.Kind.MAGNET),
                 new AspectList().add(Aspect.AIR, 20).add(Aspect.ORDER, 5)
                         .add(Aspect.EARTH, 15).add(Aspect.ENTROPY, 5),
                 " I ", "SIs", "WFW",
@@ -650,7 +642,7 @@ public final class ModRecipes {
                 'F', new ItemStack(ModItems.focusTelekinesis));
 
         // 生物磁体：原作奥术（同磁体要素），金锭替代铁锭。
-        arcane("MobMagnet", "MOB_MAGNET", ModBlocks.block(BlockDevice.Kind.MOB_MAGNET),
+        arcane("MobMagnet", "MAGNETS", ModBlocks.block(BlockDevice.Kind.MOB_MAGNET),
                 new AspectList().add(Aspect.AIR, 20).add(Aspect.ORDER, 5)
                         .add(Aspect.EARTH, 15).add(Aspect.ENTROPY, 5),
                 " G ", "SGs", "WFW",
@@ -675,7 +667,7 @@ public final class ModRecipes {
                 'C', Items.REPEATER);
 
         // 灵魂召唤器（死灵祭坛）：原作召唤方块配方，奥术（序50 熵50），黑曜石砖x3 石头x3。
-        arcane("Spawner", "SPAWNER", ModBlocks.block(BlockDevice.Kind.SPAWNER),
+        arcane("Spawner", "SUMMON", ModBlocks.block(BlockDevice.Kind.SPAWNER),
                 new AspectList().add(Aspect.ORDER, 50).add(Aspect.ENTROPY, 50),
                 "WWW", "SSS",
                 'W', new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 1),
@@ -695,7 +687,7 @@ public final class ModRecipes {
                         new ItemStack(Items.DIAMOND), new ItemStack(Items.FEATHER))));
 
         // 悬浮平台：原作奥术（气2 熵4），产出 x2：魔木木板x1 银木木板x2。
-        arcane("Platform", "KAMI", ModBlocks.block(BlockDevice.Kind.PLATFORM),
+        arcane("Platform", "PLATFORM", ModBlocks.block(BlockDevice.Kind.PLATFORM),
                 new AspectList().add(Aspect.AIR, 2).add(Aspect.ENTROPY, 4),
                 " S ", "G G",
                 'S', new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 7),
@@ -703,7 +695,7 @@ public final class ModRecipes {
 
         // 仙域平台（机车）：原作注魔（不稳定度 4，动15 序20 法15），升降台为基底，
         // 材料：铁锭x2 羽毛x1 黑曜石砖x1。
-        RECIPES.put("Mobilizer", infusion("KAMI",
+        RECIPES.put("Mobilizer", infusion("LEVITATOR",
                 new ItemStack(ModBlocks.block(BlockDevice.Kind.MOBILIZER)), 4,
                 new AspectList().add(Aspect.MOTION, 15).add(Aspect.ORDER, 20).add(Aspect.MAGIC, 15),
                 new ItemStack(ConfigBlocks.blockLifter),
@@ -712,7 +704,7 @@ public final class ModRecipes {
                         new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 1))));
 
         // 悬浮平台中继：原作奥术（气20 序5 地15），魔木原木x4 气碎片x2 地碎片x2 铁锭x1 玻璃x2。
-        arcane("MobilizerRelay", "KAMI", ModBlocks.block(BlockDevice.Kind.MOBILIZER_RELAY),
+        arcane("MobilizerRelay", "LEVITATOR", ModBlocks.block(BlockDevice.Kind.MOBILIZER_RELAY),
                 new AspectList().add(Aspect.AIR, 20).add(Aspect.ORDER, 5).add(Aspect.EARTH, 15),
                 "WFW", "SIs", "WFW",
                 'I', Items.IRON_INGOT,
@@ -885,7 +877,7 @@ public final class ModRecipes {
         // 血之剑（诅咒灵刃）：原作注魔（不稳定度 6），神秘剑为基底，
         // 材料：腐肉、生猪排、牛肉、骨头、钻石、恶魂之泪 各 x1。
         if (ModItems.bloodSword != null) {
-            RECIPES.put("BloodSword", infusion("KAMI", new ItemStack(ModItems.bloodSword), 6,
+            RECIPES.put("BloodSword", infusion("BLOOD_SWORD", new ItemStack(ModItems.bloodSword), 6,
                     new AspectList().add(Aspect.HUNGER, 20).add(Aspect.DARKNESS, 5)
                             .add(Aspect.SOUL, 10).add(Aspect.MAN, 6),
                     new ItemStack(ConfigItems.itemSwordThaumium),
@@ -910,7 +902,7 @@ public final class ModRecipes {
     private static void kamiExtras() {
         // 无底袋：原作注魔（不稳定度 9），收纳袋焦点为基底，材料：灵布x2 便携洞焦点 钻石 饥饿之箱 防腐罐。
         if (ModItems.ichorPouch != null) {
-            RECIPES.put("IchorPouch", infusion("KAMI", new ItemStack(ModItems.ichorPouch), 9,
+            RECIPES.put("IchorPouch", infusion("ICHOR_POUCH", new ItemStack(ModItems.ichorPouch), 9,
                     new AspectList().add(Aspect.VOID, 64).add(Aspect.MAN, 32)
                             .add(Aspect.CLOTH, 32).add(Aspect.ELDRITCH, 32).add(Aspect.AIR, 64),
                     new ItemStack(ConfigItems.itemFocusPouch),

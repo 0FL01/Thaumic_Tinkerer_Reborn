@@ -102,31 +102,60 @@ public final class ModResearch {
                 new AspectList().add(Aspect.MOTION, 2).add(Aspect.AIR, 1).add(Aspect.ORDER, 1),
                 "FOCUS_ENDER_CHEST", textPage("FOCUS_DEFLECT"), infusion("FocusDeflect"));
 
+        // 仙域召唤与阴影之束：原作各自独立一页（KamiResearchItem），配方是注魔。
+        if (ModItems.focusRecall != null) {
+            child("FOCUS_RECALL", 1, -1, 5, new ItemStack(ModItems.focusRecall),
+                    new AspectList().add(Aspect.TRAVEL, 2).add(Aspect.ELDRITCH, 1)
+                            .add(Aspect.FLIGHT, 1).add(Aspect.MAGIC, 1), "WARP_GATE",
+                    textPage("FOCUS_RECALL"), infusion("FocusRecall"));
+        }
+        if (ModItems.focusShadowbeam != null) {
+            child("FOCUS_SHADOWBEAM", 2, -1, 5, new ItemStack(ModItems.focusShadowbeam),
+                    new AspectList().add(Aspect.DARKNESS, 2).add(Aspect.MAGIC, 1)
+                            .add(Aspect.ELDRITCH, 1).add(Aspect.TAINT, 1), "ICHORCLOTH_ROD",
+                    textPage("FOCUS_SHADOWBEAM"), infusion("FocusShadowbeam"));
+        }
+
         // ---- machines ------------------------------------------------------
         child("ENCHANTER", -1, 0, 2, new ItemStack(ModBlocks.block(BlockDevice.Kind.ENCHANTER)),
                 new AspectList().add(Aspect.MAGIC, 2).add(Aspect.MIND, 2), "DARK_QUARTZ",
                 textPage("ENCHANTER"), arcane("Enchanter"));
-        child("ANIMATION_TABLET", 0, 0, 2, new ItemStack(ModBlocks.block(BlockDevice.Kind.ANIMATION_TABLET)),
-                new AspectList().add(Aspect.MOTION, 2).add(Aspect.MIND, 1), "DARK_QUARTZ",
+        child("ANIMATION_TABLET", 3, 0, 3, new ItemStack(ModBlocks.block(BlockDevice.Kind.ANIMATION_TABLET)),
+                new AspectList().add(Aspect.MOTION, 2).add(Aspect.MIND, 1)
+                        .add(Aspect.MECHANISM, 1), "MAGNETS",
                 textPage("ANIMATION_TABLET"), arcane("AnimationTablet"));
         child("REPAIRER", 1, 0, 2, new ItemStack(ModBlocks.block(BlockDevice.Kind.REPAIRER)),
                 new AspectList().add(Aspect.TOOL, 2).add(Aspect.ORDER, 1), "DARK_QUARTZ",
                 textPage("REPAIRER"), arcane("Repairer"));
-        child("MAGNET", 2, 0, 2, new ItemStack(ModBlocks.block(BlockDevice.Kind.MAGNET)),
-                new AspectList().add(Aspect.MOTION, 2).add(Aspect.METAL, 1), "DARK_QUARTZ",
-                textPage("MAGNET"), arcane("Magnet"));
-        child("MOB_MAGNET", 2, 1, 3, new ItemStack(ModBlocks.block(BlockDevice.Kind.MOB_MAGNET)),
-                new AspectList().add(Aspect.BEAST, 2).add(Aspect.MOTION, 2), "MAGNET",
-                textPage("MOB_MAGNET"), arcane("MobMagnet"));
+        // 原作的磁铁只有一页（MAGNETS），两种磁铁的奥术配方都挂在这一页上。
+        child("MAGNETS", 2, 0, 3, new ItemStack(ModBlocks.block(BlockDevice.Kind.MAGNET)),
+                new AspectList().add(Aspect.MECHANISM, 2).add(Aspect.MOTION, 1)
+                        .add(Aspect.SENSES, 1), "INTERFACE",
+                textPage("MAGNETS"), arcane("Magnet"), arcane("MobMagnet"));
         child("FUNNEL", -1, 1, 2, new ItemStack(ModBlocks.block(BlockDevice.Kind.FUNNEL)),
-                new AspectList().add(Aspect.WATER, 2).add(Aspect.EXCHANGE, 1), "ENCHANTER",
+                new AspectList().add(Aspect.WATER, 2).add(Aspect.EXCHANGE, 1), "BRIGHT_NITOR",
                 textPage("FUNNEL"), arcane("Funnel"));
         child("DISLOCATOR", -2, 0, 3, new ItemStack(ModBlocks.block(BlockDevice.Kind.DISLOCATOR)),
-                new AspectList().add(Aspect.EXCHANGE, 2).add(Aspect.TRAVEL, 2), "DARK_QUARTZ",
+                new AspectList().add(Aspect.EXCHANGE, 2).add(Aspect.TRAVEL, 2), "INTERFACE",
                 textPage("DISLOCATOR"), arcane("Dislocator"));
-        child("SPAWNER", 1, 1, 4, new ItemStack(ModBlocks.block(BlockDevice.Kind.SPAWNER)),
-                new AspectList().add(Aspect.BEAST, 2).add(Aspect.SOUL, 2), "REPAIRER",
-                textPage("SPAWNER"), arcane("Spawner"));
+        // 死灵祭坛（SUMMON）：原作以咒灵之剑为前置，配方是奥术合成。
+        child("SUMMON", 2, 1, 4, new ItemStack(ModBlocks.block(BlockDevice.Kind.SPAWNER)),
+                new AspectList().add(Aspect.BEAST, 2).add(Aspect.SOUL, 2), "BLOOD_SWORD",
+                textPage("SUMMON"), arcane("Spawner"));
+        // 咒灵之剑：原作独立一页（不稳定度 6 的注魔），不再挂在 KAMI 大页下面。
+        child("BLOOD_SWORD", 4, 1, 3, new ItemStack(ModItems.bloodSword),
+                new AspectList().add(Aspect.HUNGER, 2).add(Aspect.WEAPON, 1)
+                        .add(Aspect.FLESH, 1).add(Aspect.SOUL, 1), "CLEANSING_TALISMAN",
+                textPage("BLOOD_SWORD"), infusion("BloodSword"));
+        // 悬浮平台与仙域平台（含中继）：原作同样是独立页。
+        child("PLATFORM", 1, 2, 3, new ItemStack(ModBlocks.block(BlockDevice.Kind.PLATFORM)),
+                new AspectList().add(Aspect.SENSES, 2).add(Aspect.TREE, 1)
+                        .add(Aspect.MOTION, 1), "CLEANSING_TALISMAN",
+                textPage("PLATFORM"), arcane("Platform"));
+        child("LEVITATOR", 0, 2, 3, new ItemStack(ModBlocks.block(BlockDevice.Kind.MOBILIZER)),
+                new AspectList().add(Aspect.MOTION, 2).add(Aspect.ORDER, 2), "MAGNETS",
+                textPage("LEVITATOR"), infusion("Mobilizer"),
+                textPage("LEVITATOR_2"), arcane("MobilizerRelay"));
         child("WARP_GATE", 0, 1, 4, new ItemStack(ModBlocks.block(BlockDevice.Kind.WARP_GATE)),
                 new AspectList().add(Aspect.TRAVEL, 2).add(Aspect.ELDRITCH, 2), "ANIMATION_TABLET",
                 textPage("WARP_GATE"), infusion("SkyPearl"), textPage("WARP_GATE_2"),
@@ -147,6 +176,14 @@ public final class ModResearch {
                 new AspectList().add(Aspect.CLOTH, 2).add(Aspect.LIGHT, 1).add(Aspect.CRAFT, 1),
                 "ICHOR", textPage("ICHOR_CLOTH"), arcane("ICHOR_CLOTH"));
 
+        // 无底袋：原作独立一页（父节点为灵布），配方是注魔。
+        if (ModItems.ichorPouch != null) {
+            child("ICHOR_POUCH", 0, 4, 5, new ItemStack(ModItems.ichorPouch),
+                    new AspectList().add(Aspect.VOID, 2).add(Aspect.CLOTH, 1)
+                            .add(Aspect.ELDRITCH, 1).add(Aspect.MAN, 1), "ICHOR_CLOTH",
+                    textPage("ICHOR_POUCH"), infusion("IchorPouch"));
+        }
+
         child("ICHORIUM", 1, 5, 3, ItemResource.stack(ItemResource.ICHORIUM, 1),
                 new AspectList().add(Aspect.METAL, 2).add(Aspect.LIGHT, 1).add(Aspect.CRAFT, 1),
                 "ICHOR_CLOTH", textPage("ICHORIUM"), arcane("ICHORIUM"));
@@ -164,16 +201,15 @@ public final class ModResearch {
                 arcane("IchorPick"), arcane("IchorShovel"),
                 arcane("IchorAxe"), arcane("IchorSword"));
 
-        // Kami tier: the recipes below all declare "KAMI" as their unlock key, so
-        // that entry has to exist or nothing of this tier can ever be crafted.
+        // Kami tier: the awakened tier keeps a shared page; every other recipe that
+        // used to hide here (pouch, blood sword, both foci, mobilizer) now has its
+        // own entry, as in the original.
         child("KAMI", 4, 4, 5, new ItemStack(ModItems.awakenedSword),
                 new AspectList().add(Aspect.TOOL, 2).add(Aspect.MAGIC, 2)
                         .add(Aspect.CRAFT, 1).add(Aspect.ENERGY, 1),
                 "ICHORIUM", textPage("KAMI"),
                 infusion("AwakenedIchorSword"), infusion("AwakenedIchorPick"),
-                infusion("AwakenedIchorAxe"), infusion("AwakenedIchorShovel"),
-                infusion("FocusRecall"), infusion("FocusShadowbeam"),
-                infusion("Mobilizer"), infusion("BloodSword"), infusion("IchorPouch"));
+                infusion("AwakenedIchorAxe"), infusion("AwakenedIchorShovel"));
 
         child("ICHORCLOTH_ROD", 2, 4, 3, ItemResource.stack(ItemResource.ICHORCLOTH_ROD, 1),
                 new AspectList().add(Aspect.TOOL, 2).add(Aspect.CLOTH, 1).add(Aspect.MAGIC, 1),
@@ -184,10 +220,12 @@ public final class ModResearch {
                         .add(Aspect.MAN, 1).add(Aspect.MECHANISM, 1),
                 "ICHOR", textPage("PROTOCLAY"), infusion("Protoclay"));
 
+        // 灵魂要素：两级提纯都走注魔，没有工作台配方，页面上各放一张示例。
         child("SOUL_ASPECT", 4, 2, 3, new ItemStack(ModItems.mobAspect),
                 new AspectList().add(Aspect.SOUL, 2).add(Aspect.DEATH, 1)
                         .add(Aspect.BEAST, 1),
-                "ICHOR", textPage("SOUL_ASPECT"));
+                "ICHOR", textPage("SOUL_ASPECT"),
+                soulPage("CondensedSoul_"), soulPage("InfusedSoul_"));
 
         child("BEDROCK_DIMENSION", 0, 5, 5, new ItemStack(ModItems.awakenedPick),
                 new AspectList().add(Aspect.ELDRITCH, 3).add(Aspect.TRAVEL, 3).add(Aspect.EARTH, 2),
@@ -395,6 +433,12 @@ public final class ModResearch {
         Object value = ModRecipes.RECIPES.get(recipe);
         return value instanceof CrucibleRecipe ? new ResearchPage((CrucibleRecipe) value)
                 : genericPage();
+    }
+
+    /** Infusion page for whichever soul-aspect grade registered first. */
+    private static ResearchPage soulPage(String prefix) {
+        String key = ModRecipes.soulRecipeKey(prefix);
+        return key == null ? genericPage() : infusion(key);
     }
 
     /** Page used when a recipe could not be registered; never points at a missing key. */
