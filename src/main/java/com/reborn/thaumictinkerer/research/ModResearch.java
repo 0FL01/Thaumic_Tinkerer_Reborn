@@ -204,7 +204,7 @@ public final class ModResearch {
         // Kami tier: the awakened tier keeps a shared page; every other recipe that
         // used to hide here (pouch, blood sword, both foci, mobilizer) now has its
         // own entry, as in the original.
-        child("KAMI", 4, 4, 5, new ItemStack(ModItems.awakenedSword),
+        child("KAMI", 1, 6, 5, new ItemStack(ModItems.awakenedSword),
                 new AspectList().add(Aspect.TOOL, 2).add(Aspect.MAGIC, 2)
                         .add(Aspect.CRAFT, 1).add(Aspect.ENERGY, 1),
                 "ICHORIUM", textPage("KAMI"),
